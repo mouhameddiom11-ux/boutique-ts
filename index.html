@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-boutique</title>
+  </head>
+  <body>
+    <header class="entete">
+      <h1>Mini-boutique</h1>
+      <p>Panier : <span id="compteur">0</span> article(s)</p>
+    </header>
+
+    <main class="page">
+      <section>
+        <div class="filtres">
+          <input id="recherche" type="search" placeholder="Rechercher un produit" />
+          <select id="filtre-categorie">
+            <option value="toutes">Toutes les catégories</option>
+            <option value="vetements">Vêtements</option>
+            <option value="chaussures">Chaussures</option>
+            <option value="accessoires">Accessoires</option>
+            <option value="maison">Maison</option>
+          </select>
+          <select id="tri-catalogue" aria-label="Trier le catalogue">
+            <option value="defaut">Tri par défaut</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="nom">Nom</option>
+          </select>
+        </div>
+        <div id="catalogue" class="grille"></div>
+      </section>
+
+      <aside class="panier">
+        <h2>Mon panier</h2>
+        <ul id="lignes-panier"></ul>
+        <div class="promo">
+          <input id="code-promo" type="text" placeholder="Code promo" />
+          <button id="appliquer-promo" type="button">Appliquer</button>
+          <p id="message-promo" aria-live="polite"></p>
+        </div>
+        <label for="livraison">Livraison</label>
+        <select id="livraison">
+          <option value="0">Retrait gratuit</option>
+          <option value="2500">Livraison standard - 2 500 F CFA</option>
+          <option value="5000">Livraison express - 5 000 F CFA</option>
+        </select>
+        <p class="total">Total : <strong id="total">0 F CFA</strong></p>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
