@@ -21,6 +21,8 @@ function trouver<T extends HTMLElement>(selecteur: string): T {
 
 const zoneCatalogue = trouver<HTMLDivElement>("#catalogue");
 const listePanier = trouver<HTMLUListElement>("#lignes-panier");
+const messagePanierVide = trouver<HTMLParagraphElement>("#message-panier-vide");
+const boutonViderPanier = trouver<HTMLButtonElement>("#vider-panier");
 const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
@@ -180,13 +182,10 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
   // afficher panier vide si le panier est vide, sinon afficher les lignes du panier avec le total et le compteur d'article 
 
 function afficherPanier(): void {
-  if (panier.length === 0) {
-    const ligneVide = document.createElement("li");
-    ligneVide.textContent = "Votre panier est vide";
-    listePanier.replaceChildren(ligneVide);
-  } else {
-    listePanier.replaceChildren(...panier.map(creerLignePanier));
-  }
+  const panierEstVide = panier.length === 0;
+  messagePanierVide.hidden = !panierEstVide;
+  boutonViderPanier.disabled = panierEstVide;
+  listePanier.replaceChildren(...panier.map(creerLignePanier));
 
   const sousTotal = totalPanier(panier);
   const remise = codePromoApplique ? sousTotal * 0.1 : 0;
@@ -218,6 +217,15 @@ selectLivraison.addEventListener("change", () => {
   fraisLivraison = Number(selectLivraison.value);
   localStorage.setItem(CLÉ_LIVRAISON, String(fraisLivraison));
   afficherPanier();
+});
+  
+boutonViderPanier.addEventListener("click", () => {
+  if (confirm("Voulez-vous vider le panier ?")) {
+    panier = [];
+    sauvegarderPanier();
+    afficherPanier();
+    afficherCatalogue();
+  }
 });
 
 if (codePromoApplique) {
